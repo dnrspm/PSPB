@@ -217,19 +217,19 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
     if (!keputusan) return null;
     const teks: Record<VervalKeputusan, { judul: string; isi: string; tombol: string }> = {
       setuju: {
-        judul: "Verifikasi data ini?",
-        isi: "Nilai yang diajukan akan langsung dihitung sebagai dampak. Keputusan ini tercatat di riwayat tinjauan.",
-        tombol: "Ya, Verifikasi",
+        judul: "Lanjut simpan dan verifikasi data?",
+        isi: "Data akan tercatat sebagai dampak kontribusi dan muncul di bagian riwayat tinjauan.",
+        tombol: "Ya, Lanjut",
       },
       revisi: {
-        judul: "Simpan data dengan revisi?",
-        isi: "Nilai hasil revisi yang akan dihitung sebagai dampak. Nilai semula tetap tersimpan di riwayat tinjauan.",
-        tombol: "Ya, Simpan Revisi",
+        judul: "Lanjut simpan dengan revisi?",
+        isi: "Data yang telah direvisi akan tercatat sebagai dampak kontribusi. Data sebelum revisi dapat dilihat di riwayat tinjauan.",
+        tombol: "Ya, Lanjut",
       },
       "tidak-relevan": {
-        judul: "Tandai data ini tidak valid?",
-        isi: "Data tidak akan dihitung sebagai dampak. Keputusan ini tercatat di riwayat tinjauan.",
-        tombol: "Ya, Tandai Tidak Valid",
+        judul: "Lanjut simpan dan tandai tidak valid?",
+        isi: "Data tidak akan tercatat sebagai dampak di kontribusi dan tetap muncul di riwayat tinjauan.",
+        tombol: "Ya, Lanjut",
       },
     };
     const t = teks[keputusan];
@@ -243,7 +243,7 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
               onClick={() => setKonfirmasiBuka(false)}
               className="rounded-md border border-gray-300 px-3 py-1.5 text-[14px] font-semibold text-gray-700 hover:bg-gray-50"
             >
-              Kembali
+              Batal
             </button>
             <button
               onClick={konfirmasi}

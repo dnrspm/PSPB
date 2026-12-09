@@ -279,9 +279,9 @@ export function PratinjauDasborPublik({ className = "", awalTerbuka = true, bisa
       {konfirmasiBuka && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation">
           <div role="alertdialog" aria-modal="true" aria-labelledby="judul-konfirmasi-publikasi" className="w-full max-w-[400px] rounded-xl bg-white p-5 shadow-xl">
-            <h3 id="judul-konfirmasi-publikasi" className="text-[18px] font-semibold leading-7 text-gray-900">Publikasikan Dasbor Dampak?</h3>
+            <h3 id="judul-konfirmasi-publikasi" className="text-[18px] font-semibold leading-7 text-gray-900">Publikasikan Data Dampak Kontribusi?</h3>
             <p className="mt-1 text-[14px] leading-5 text-gray-700">
-              Angka terbaru akan langsung tampil di laman PSPB dan dapat dilihat publik.
+              Data akan muncul di halaman PSPB dan dapat dilihat oleh publik.
             </p>
             <div className="mt-4 flex justify-end gap-2">
               <button
