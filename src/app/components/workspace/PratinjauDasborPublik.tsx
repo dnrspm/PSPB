@@ -124,7 +124,10 @@ export function PratinjauDasborPublik({ className = "", awalTerbuka = true, bisa
     setMode("pratinjau");
   };
 
+  const [konfirmasiBuka, setKonfirmasiBuka] = useState(false);
+
   const publikasikan = () => {
+    setKonfirmasiBuka(false);
     if (!konteks) return;
     const { siswa, guru, satuanPendidikan, program, daerah, mitra } = draf;
     publikasikanDampak(konteks.currentUser.name, { siswa, guru, satuanPendidikan, program, daerah, mitra });
@@ -208,10 +211,11 @@ export function PratinjauDasborPublik({ className = "", awalTerbuka = true, bisa
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {(boleh || belumTerbit.length > 0) &&
             (boleh ? (
-              <button
+              // Di tab "Terakhir Dipublikasi" tidak ada tombol; publikasi dilakukan dari tab "Pratinjau Publikasi"
+              terbuka && !pratinjau ? null : <button
                 type="button"
                 // Saat tertutup, tombol hanya membuka kartu dengan pratinjau; publikasi dilakukan setelah angkanya ditinjau
-                onClick={terbuka ? publikasikan : tinjau}
+                onClick={terbuka ? () => setKonfirmasiBuka(true) : tinjau}
                 // Tombol tetap tampil setelah publikasi; nonaktif selama tidak ada angka baru untuk dipublikasikan
                 disabled={!ada}
                 title={ada ? undefined : "Tidak ada perubahan untuk dipublikasikan"}
@@ -270,6 +274,33 @@ export function PratinjauDasborPublik({ className = "", awalTerbuka = true, bisa
           </div>
         ))}
       </div>
+      )}
+
+      {konfirmasiBuka && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="judul-konfirmasi-publikasi" className="w-full max-w-[400px] rounded-xl bg-white p-5 shadow-xl">
+            <h3 id="judul-konfirmasi-publikasi" className="text-[18px] font-semibold leading-7 text-gray-900">Publikasikan Dasbor Dampak?</h3>
+            <p className="mt-1 text-[14px] leading-5 text-gray-700">
+              Angka terbaru akan langsung tampil di laman PSPB dan dapat dilihat publik.
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setKonfirmasiBuka(false)}
+                className="rounded-md border border-gray-300 px-3 py-1.5 text-[14px] font-semibold text-gray-700 hover:bg-gray-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={publikasikan}
+                className="rounded-md bg-blue-600 px-3 py-1.5 text-[14px] font-semibold text-white hover:bg-blue-700"
+              >
+                Ya, Publikasikan
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {toast && (

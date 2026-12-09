@@ -212,7 +212,9 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
     );
   }
 
-  if (konfirmasiBuka && keputusan) {
+  // Konfirmasi ditumpuk di atas modal tinjauan (modal tinjauan tetap terlihat di belakang)
+  const renderKonfirmasi = () => {
+    if (!keputusan) return null;
     const teks: Record<VervalKeputusan, { judul: string; isi: string; tombol: string }> = {
       setuju: {
         judul: "Verifikasi data ini?",
@@ -232,7 +234,7 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
     };
     const t = teks[keputusan];
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation">
+      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4" role="presentation">
         <div role="alertdialog" aria-modal="true" aria-labelledby="judul-konfirmasi-verval" className="w-full max-w-[400px] rounded-xl bg-white p-5 shadow-xl">
           <h3 id="judul-konfirmasi-verval" className="text-[18px] font-semibold leading-7 text-gray-900">{t.judul}</h3>
           <p className="mt-1 text-[14px] leading-5 text-gray-700">{t.isi}</p>
@@ -253,7 +255,7 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
         </div>
       </div>
     );
-  }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation">
@@ -448,6 +450,7 @@ export function VervalDampakModal({ item, keputusanAwal, oleh, onClose, onDone, 
           </div>
         )}
       </div>
+      {konfirmasiBuka && renderKonfirmasi()}
     </div>
   );
 }
